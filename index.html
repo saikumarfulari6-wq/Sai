@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Medication and Order Management - Fulari</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec49",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102215",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#111813] dark:text-white min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#dbe6de] dark:border-white/10 bg-white dark:bg-background-dark px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-[#111813] dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 18.4228L42 11.475V34.3663C42 34.7796 41.7457 35.1504 41.3601 35.2992L24 42V18.4228Z" fill="currentColor" fill-rule="evenodd"></path>
+<path clip-rule="evenodd" d="M24 8.18819L33.4123 11.574L24 15.2071L14.5877 11.574L24 8.18819ZM9 15.8487L21 20.4805V37.6263L9 32.9945V15.8487ZM27 37.6263V20.4805L39 15.8487V32.9945L27 37.6263ZM25.354 2.29885C24.4788 1.98402 23.5212 1.98402 22.646 2.29885L4.98454 8.65208C3.7939 9.08038 3 10.2097 3 11.475V34.3663C3 36.0196 4.01719 37.5026 5.55962 38.098L22.9197 44.7987C23.6149 45.0671 24.3851 45.0671 25.0803 44.7987L42.4404 38.098C43.9828 37.5026 45 36.0196 45 34.3663V11.475C45 10.2097 44.2061 9.08038 43.0155 8.65208L25.354 2.29885Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-[#111813] dark:text-white text-xl font-bold leading-tight tracking-[-0.015em]">Fulari</h2>
+</div>
+<label class="flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full bg-[#f0f4f1] dark:bg-white/5 border border-transparent focus-within:border-primary transition-colors">
+<div class="text-[#61896b] flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-lg">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:ring-0 text-[#111813] dark:text-white placeholder:text-[#61896b] px-4 pl-2 text-sm font-normal" placeholder="Search medications..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<nav class="flex items-center gap-9">
+<a class="text-[#111813] dark:text-white text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-[#111813] dark:text-white text-sm font-medium hover:text-primary transition-colors" href="#">Patients</a>
+<a class="text-primary text-sm font-bold border-b-2 border-primary py-4" href="#">Medications</a>
+<a class="text-[#111813] dark:text-white text-sm font-medium hover:text-primary transition-colors" href="#">Reports</a>
+</nav>
+<div class="flex items-center gap-4 border-l border-[#dbe6de] dark:border-white/10 pl-8">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDJwgGlYIhWiQApKqhvGsaA4rsK5qrCIwfqQYBI5tc2nUbhhANokPM_hnY6aHnPfEB6RL7Mrre2T6gHaLAphihGd4Yj6P2LwVI1vCzGlcvVX3z0xhPaBxgXIPFgSY3fQPvgMobSrBcsOg1PSbZ3wljrVVNrpOrpn9opT5cKeyki6wWxSGLBtBMu5OROSBlTBvXx1nV5YLoewmvqx0SCXphTo1FFEs5Oj37mCmBcyGu0UyqcrSJUDRcZfQZpUyBh8KViTpuW6klS4h4");'></div>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center">
+<div class="max-w-[1200px] w-full px-4 md:px-10 py-8 flex flex-col gap-6">
+<!-- PageHeading -->
+<div class="flex flex-wrap justify-between items-end gap-4 p-4 bg-white dark:bg-white/5 rounded-xl border border-[#dbe6de] dark:border-white/10 shadow-sm">
+<div class="flex min-w-72 flex-col gap-2">
+<p class="text-[#111813] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em]">Medication &amp; Order Management</p>
+<p class="text-[#61896b] dark:text-[#a1b9a8] text-base font-normal">Track active prescriptions and manage refills effortlessly.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center rounded-lg h-10 px-6 bg-primary text-[#111813] text-sm font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined mr-2 text-lg">add</span>
+<span class="truncate">Add New Medication</span>
+</button>
+</div>
+</div>
+<!-- Stats Row -->
+<div class="flex flex-wrap gap-4">
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl bg-white dark:bg-white/5 p-6 border border-[#dbe6de] dark:border-white/10 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-[#61896b] dark:text-[#a1b9a8] text-sm font-medium">Total Active Meds</p>
+<span class="material-symbols-outlined text-primary">medication</span>
+</div>
+<p class="text-[#111813] dark:text-white tracking-light text-3xl font-bold leading-tight">12</p>
+<p class="text-[#078827] text-xs font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> +2 this month
+                            </p>
+</div>
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl bg-white dark:bg-white/5 p-6 border border-[#dbe6de] dark:border-white/10 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-[#61896b] dark:text-[#a1b9a8] text-sm font-medium">Refills Needed</p>
+<span class="material-symbols-outlined text-orange-500">notification_important</span>
+</div>
+<p class="text-[#111813] dark:text-white tracking-light text-3xl font-bold leading-tight">3</p>
+<p class="text-orange-600 text-xs font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">schedule</span> Expiring soon
+                            </p>
+</div>
+<div class="flex min-w-[158px] flex-1 flex-col gap-2 rounded-xl bg-white dark:bg-white/5 p-6 border border-[#dbe6de] dark:border-white/10 shadow-sm">
+<div class="flex justify-between items-start">
+<p class="text-[#61896b] dark:text-[#a1b9a8] text-sm font-medium">Monthly Cost</p>
+<span class="material-symbols-outlined text-[#111813] dark:text-white">payments</span>
+</div>
+<p class="text-[#111813] dark:text-white tracking-light text-3xl font-bold leading-tight">$142.00</p>
+<p class="text-red-500 text-xs font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> +5% vs last month
+                            </p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Main Table Section -->
+<div class="lg:col-span-2 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="text-[#111813] dark:text-white text-xl font-bold">Active Medications</h2>
+<button class="text-sm font-medium text-primary flex items-center hover:underline">
+                                    View All <span class="material-symbols-outlined text-sm ml-1">chevron_right</span>
+</button>
+</div>
+<!-- Table Container -->
+<div class="overflow-hidden rounded-xl border border-[#dbe6de] dark:border-white/10 bg-white dark:bg-white/5 shadow-sm">
+<div class="overflow-x-auto @container">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-[#f8faf8] dark:bg-white/5 border-b border-[#dbe6de] dark:border-white/10">
+<th class="px-4 py-4 text-[#111813] dark:text-white text-sm font-semibold">Medicine</th>
+<th class="px-4 py-4 text-[#111813] dark:text-white text-sm font-semibold">Dosage</th>
+<th class="px-4 py-4 text-[#111813] dark:text-white text-sm font-semibold">Frequency</th>
+<th class="px-4 py-4 text-[#111813] dark:text-white text-sm font-semibold">End Date</th>
+<th class="px-4 py-4 text-[#111813] dark:text-white text-sm font-semibold">Course</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#dbe6de] dark:divide-white/10">
+<!-- Row 1 -->
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">pill</span>
+</div>
+<div>
+<p class="text-[#111813] dark:text-white font-semibold text-sm">Amoxicillin</p>
+<p class="text-[#61896b] dark:text-[#a1b9a8] text-xs">Antibiotic</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-[#111813] dark:text-white text-sm font-medium">500mg</td>
+<td class="px-4 py-4 text-[#111813] dark:text-white text-sm">2x Daily</td>
+<td class="px-4 py-4">
+<span class="px-3 py-1 bg-red-100 text-red-700 text-xs font-bold rounded-full">Dec 25 (2 days left)</span>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="w-20 overflow-hidden rounded-full bg-[#dbe6de] dark:bg-white/20">
+<div class="h-1.5 rounded-full bg-primary" style="width: 85%;"></div>
+</div>
+<p class="text-[#111813] dark:text-white text-xs font-bold">85%</p>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined">water_drop</span>
+</div>
+<div>
+<p class="text-[#111813] dark:text-white font-semibold text-sm">Lisinopril</p>
+<p class="text-[#61896b] dark:text-[#a1b9a8] text-xs">Blood Pressure</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-[#111813] dark:text-white text-sm font-medium">10mg</td>
+<td class="px-4 py-4 text-[#111813] dark:text-white text-sm">1x Daily</td>
+<td class="px-4 py-4">
+<span class="px-3 py-1 bg-[#f0f4f1] dark:bg-white/10 text-[#111813] dark:text-white text-xs font-medium rounded-full">Jan 10, 2024</span>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="w-20 overflow-hidden rounded-full bg-[#dbe6de] dark:bg-white/20">
+<div class="h-1.5 rounded-full bg-primary" style="width: 45%;"></div>
+</div>
+<p class="text-[#111813] dark:text-white text-xs font-bold">45%</p>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-purple-100 dark:bg-purple-900/40 flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined">air</span>
+</div>
+<div>
+<p class="text-[#111813] dark:text-white font-semibold text-sm">Albuterol</p>
+<p class="text-[#61896b] dark:text-[#a1b9a8] text-xs">Inhaler</p>
+</div>
+</div>
+</td>
+<td class="px-4 py-4 text-[#111813] dark:text-white text-sm font-medium">2 Puffs</td>
+<td class="px-4 py-4 text-[#111813] dark:text-white text-sm">As Needed</td>
+<td class="px-4 py-4">
+<span class="px-3 py-1 bg-[#f0f4f1] dark:bg-white/10 text-[#111813] dark:text-white text-xs font-medium rounded-full">Ongoing</span>
+</td>
+<td class="px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="w-20 overflow-hidden rounded-full bg-[#dbe6de] dark:bg-white/20">
+<div class="h-1.5 rounded-full bg-primary" style="width: 100%;"></div>
+</div>
+<p class="text-[#111813] dark:text-white text-xs font-bold">PRN</p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- History Section -->
+<div class="mt-4">
+<h2 class="text-[#111813] dark:text-white text-xl font-bold mb-4">Past Prescriptions</h2>
+<div class="bg-white dark:bg-white/5 rounded-xl border border-[#dbe6de] dark:border-white/10 divide-y divide-[#dbe6de] dark:divide-white/10">
+<div class="p-4 flex justify-between items-center group cursor-pointer hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-gray-400">history</span>
+<div>
+<p class="text-sm font-semibold">Azithromycin (250mg)</p>
+<p class="text-xs text-[#61896b]">Completed Nov 12, 2023</p>
+</div>
+</div>
+<button class="size-8 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">description</span>
+</button>
+</div>
+<div class="p-4 flex justify-between items-center group cursor-pointer hover:bg-gray-50 dark:hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-gray-400">history</span>
+<div>
+<p class="text-sm font-semibold">Ibuprofen (800mg)</p>
+<p class="text-xs text-[#61896b]">Completed Oct 05, 2023</p>
+</div>
+</div>
+<button class="size-8 rounded-full border border-gray-200 dark:border-white/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">description</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Sidebar / Ordering -->
+<div class="flex flex-col gap-6">
+<div class="bg-white dark:bg-white/5 rounded-xl border border-[#dbe6de] dark:border-white/10 p-6 shadow-sm">
+<h3 class="text-[#111813] dark:text-white text-lg font-bold mb-1">Tablet Ordering</h3>
+<p class="text-[#61896b] dark:text-[#a1b9a8] text-sm mb-6">Order refills directly from partner pharmacies.</p>
+<div class="space-y-3">
+<a class="flex items-center justify-between p-4 rounded-lg bg-background-light dark:bg-white/5 hover:bg-primary/10 border border-[#dbe6de] dark:border-white/10 transition-all group" href="#" target="_blank">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-red-600 flex items-center justify-center text-white font-bold text-[10px]">CVS</div>
+<span class="text-sm font-semibold">CVS Pharmacy</span>
+</div>
+<span class="material-symbols-outlined text-sm text-[#61896b] group-hover:text-primary">open_in_new</span>
+</a>
+<a class="flex items-center justify-between p-4 rounded-lg bg-background-light dark:bg-white/5 hover:bg-primary/10 border border-[#dbe6de] dark:border-white/10 transition-all group" href="#" target="_blank">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-blue-700 flex items-center justify-center text-white font-bold text-[10px]">WAG</div>
+<span class="text-sm font-semibold">Walgreens</span>
+</div>
+<span class="material-symbols-outlined text-sm text-[#61896b] group-hover:text-primary">open_in_new</span>
+</a>
+<a class="flex items-center justify-between p-4 rounded-lg bg-background-light dark:bg-white/5 hover:bg-primary/10 border border-[#dbe6de] dark:border-white/10 transition-all group" href="#" target="_blank">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-orange-600 flex items-center justify-center text-white font-bold text-[10px]">AMZ</div>
+<span class="text-sm font-semibold">Amazon Pharmacy</span>
+</div>
+<span class="material-symbols-outlined text-sm text-[#61896b] group-hover:text-primary">open_in_new</span>
+</a>
+</div>
+<div class="mt-8 p-4 bg-primary/5 rounded-lg border border-primary/20">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<div>
+<p class="text-xs font-bold text-[#111813] dark:text-white">Insurance Link Active</p>
+<p class="text-[10px] text-[#61896b]">BlueCross Gold Plan ending in *4421</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Calendar/Reminders Mockup -->
+<div class="bg-primary/10 rounded-xl p-6 border border-primary/20">
+<h3 class="text-[#111813] dark:text-white text-sm font-bold flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-sm">calendar_month</span> Upcoming Refills
+                                </h3>
+<div class="space-y-4">
+<div class="flex items-start gap-3">
+<div class="text-center">
+<p class="text-[10px] uppercase font-bold text-gray-500">Dec</p>
+<p class="text-lg font-black leading-none">23</p>
+</div>
+<div class="h-8 w-[2px] bg-primary/30 mt-1"></div>
+<div>
+<p class="text-xs font-bold">Amoxicillin Refill</p>
+<p class="text-[10px] text-[#61896b]">Prescription ID: #88219</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="text-center">
+<p class="text-[10px] uppercase font-bold text-gray-500">Jan</p>
+<p class="text-lg font-black leading-none">05</p>
+</div>
+<div class="h-8 w-[2px] bg-primary/30 mt-1"></div>
+<div>
+<p class="text-xs font-bold">Monthly Assessment</p>
+<p class="text-[10px] text-[#61896b]">Dr. Sarah Johnson</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="w-full py-8 px-10 border-t border-[#dbe6de] dark:border-white/10 bg-white dark:bg-background-dark text-center">
+<p class="text-[#61896b] text-sm">© 2023 Fulari Health Systems. All prescription data is encrypted and HIPAA compliant.</p>
+</footer>
+</div>
+</div>
+</body></html>
